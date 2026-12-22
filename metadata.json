@@ -1,0 +1,6 @@
+{
+  "name": "Movie Magic – Smart Ticket Booking System",
+  "description": "Cinematic multi-city movie ticket booking platform with live interactive seat selection, digital tickets, booking history, and AWS EC2 deployment readiness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

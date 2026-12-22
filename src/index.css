@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #09090d;
+  --bg-surface: #12121a;
+  --bg-elevated: #181822;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-primary: #f5f3f7;
+  --text-muted: #a19bae;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cinema screen curved perspective glow */
+.cinema-screen {
+  background: linear-gradient(
+    90deg,
+    rgba(220, 38, 38, 0.15) 0%,
+    rgba(192, 132, 252, 0.85) 35%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(192, 132, 252, 0.85) 65%,
+    rgba(220, 38, 38, 0.15) 100%
+  );
+  box-shadow: 0 12px 36px -6px rgba(147, 51, 234, 0.45), 0 6px 20px -4px rgba(220, 38, 38, 0.3);
+}
+
+/* Subtle ticket notch perforation */
+.ticket-notch-left,
+.ticket-notch-right {
+  background-color: #09090d;
+}
+
+/* Crisp custom scrollbars for dark cinema UI */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0d13;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b2836;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3a4f;
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+    size: auto;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-ticket-only {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 720px !important;
+    margin: 0 auto !important;
+    background: #12121a !important;
+    color: #f5f3f7 !important;
+    border: 1px solid #2e2a3b !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

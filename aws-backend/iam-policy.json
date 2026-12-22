@@ -1,0 +1,30 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "MovieMagicDynamoDBAccess",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Query",
+        "dynamodb:DescribeTable"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/movie_magic_users",
+        "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/movie_magic_bookings",
+        "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/movie_magic_seat_locks"
+      ]
+    },
+    {
+      "Sid": "MovieMagicSNSConfirmationPublish",
+      "Effect": "Allow",
+      "Action": [
+        "sns:Publish"
+      ],
+      "Resource": "arn:aws:sns:ap-south-1:ACCOUNT_ID:movie-magic-booking-confirmations"
+    }
+  ]
+}
